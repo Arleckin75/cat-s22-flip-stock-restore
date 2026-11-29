@@ -88,7 +88,8 @@ rebuild (all nine images match stock V30), USB driver setup, writing in the
 bootloader and in fastbootd, erasing data. After the run the phone started
 into stock V30 (2026-11-29).
 
-Locking the bootloader (step 6) has not been confirmed on the phone yet.
+Locking the bootloader (step 6) was confirmed on the same phone: it locked and
+started into stock V30.
 
 Linux: not available yet.
 
