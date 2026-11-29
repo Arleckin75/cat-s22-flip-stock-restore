@@ -36,6 +36,11 @@ No CAT files are stored in this repository.
 3. Connect the phone and double-click `restore-stock-v30.cmd`.
 4. Follow the messages. Windows asks once for administrator permission if the
    phone needs a USB driver (see below). Type `YES` when asked.
+5. At the end the script asks whether to lock the bootloader. Press Enter to
+   keep it unlocked. To lock it, type `LOCK`; **the phone then shows its own
+   question: choose "Yes" with the volume keys and press Power**, then press
+   Enter in the script window. Without the confirmation on the phone the
+   bootloader stays unlocked.
 
 The first start of the stock firmware takes a few minutes.
 
@@ -55,8 +60,10 @@ The first start of the stock firmware takes a few minutes.
 4. In the bootloader: writes boot, dtbo (and its backup), vbmeta (and its
    backup), vbmeta_system, modem and dsp, and erases metadata.
 5. In fastbootd: writes system, vendor and product and erases user data.
-6. Optionally locks the bootloader: type `LOCK` when asked and confirm on the
-   phone; press Enter to leave it unlocked. This is offered only at the end of a
+6. Optionally locks the bootloader: type `LOCK` when asked, then confirm on the
+   phone ("Yes" with the volume keys, Power to select) and press Enter in the
+   script window; press Enter instead of `LOCK` to leave it unlocked. The lock
+   happens only after the confirmation on the phone. This is offered only at the end of a
    run, after every verified partition was written with checked stock images,
    because a locked phone starts only with firmware signed by CAT and cannot be
    reflashed while locked. To install another ROM later, turn on "OEM
