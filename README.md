@@ -75,9 +75,10 @@ Only downloads and rebuilds the images, without touching the phone.
 
 ## Status
 
-Tested on one CAT S22 Flip (Windows 11): image rebuild (all nine images match
-stock V30), USB driver setup, writing in the bootloader and in fastbootd. A
-complete run ending in a working stock V30 has not been confirmed yet.
+Tested on one CAT S22 Flip (Windows 11), starting from a custom ROM: image
+rebuild (all nine images match stock V30), USB driver setup, writing in the
+bootloader and in fastbootd, erasing data. After the run the phone started
+into stock V30 (2026-11-29).
 
 Linux: not available yet.
 
