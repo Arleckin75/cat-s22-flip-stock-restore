@@ -326,10 +326,51 @@ foreach ($name in $LogicalPartitions) {
     Invoke-Fastboot flash $name (Join-Path $v30 "$name.img") | Out-Null
 }
 
-Step 'Erasing user data and restarting'
+Step 'Erasing user data'
 # Not "fastboot -w": it also erases "cache", which this phone does not have.
 # Stock V30 formats the erased /data on first start ("formattable").
 Invoke-Fastboot erase userdata | Out-Null
-Invoke-Fastboot reboot | Out-Null
+
+# Optional: lock the bootloader. Offered only here, right after this run wrote
+# and checked every verified partition, because a locked phone starts only
+# with images signed by CAT and cannot be reflashed while locked.
+Step 'Bootloader lock (optional)'
+Say 'All verified partitions now hold the stock V30 images, so the bootloader can be locked.'
+Say 'A locked phone accepts only firmware signed by CAT. To install another ROM later you must'
+Say 'turn on "OEM unlocking" in Developer options and unlock again (which erases all data).'
+$lock = Read-Host 'Type LOCK to lock the bootloader now, or press Enter to leave it unlocked'
+if ($lock -ceq 'LOCK') {
+    Send-FastbootReboot bootloader
+    $script:Serial = Wait-S22Fastboot 180 $false
+    if (-not $script:Serial) { Fail 'Phone did not come up in the bootloader. It is stock V30 and unlocked; run again to lock.' }
+    & $fastboot -s $script:Serial flashing lock 2>&1 | ForEach-Object { Say "  $_" }
+    if ($LASTEXITCODE -ne 0) {
+        Say '  "flashing lock" was refused; trying "oem lock".'
+        & $fastboot -s $script:Serial oem lock 2>&1 | ForEach-Object { Say "  $_" }
+    }
+    # The bootloader answers at once and then asks on the phone screen; the
+    # lock happens only after that choice. Do not touch the phone before it.
+    Write-Host ''
+    Write-Host 'The phone now asks whether to lock the bootloader.' -ForegroundColor Yellow
+    Write-Host 'Choose "Yes" with the volume keys and press Power, then press Enter here.' -ForegroundColor Yellow
+    [void](Read-Host 'Press Enter after confirming on the phone')
+    $found = Wait-S22Fastboot 20 $false
+    if ($found) {
+        $script:Serial = $found
+        $state = Get-FastbootVar 'unlocked'
+        if ($state -eq 'no') { Say 'Bootloader locked.' }
+        elseif ($state -eq 'yes') { Say 'The bootloader is still unlocked (the lock was not confirmed or not accepted).' }
+        else { Say 'Could not read the lock state.' }
+        Invoke-Fastboot reboot | Out-Null
+    } else {
+        Say 'The phone left fastboot mode (it erases data and restarts after locking).'
+        Say 'When it starts, an unlocked phone shows a warning about an unlocked bootloader;'
+        Say 'a locked one starts without that warning.'
+    }
+} else {
+    Say 'Bootloader left unlocked.'
+    Invoke-Fastboot reboot | Out-Null
+}
+
 Write-Host ''
 Write-Host 'Done: the phone runs stock CAT V30. The first start takes a few minutes.' -ForegroundColor Green

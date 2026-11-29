@@ -52,8 +52,14 @@ The first start of the stock firmware takes a few minutes.
    are left alone) and restarts it into the bootloader.
 4. In the bootloader: writes boot, dtbo (and its backup), vbmeta (and its
    backup), vbmeta_system, modem and dsp, and erases metadata.
-5. In fastbootd: writes system, vendor and product, erases user data and
-   restarts the phone.
+5. In fastbootd: writes system, vendor and product and erases user data.
+6. Optionally locks the bootloader: type `LOCK` when asked and confirm on the
+   phone; press Enter to leave it unlocked. This is offered only at the end of a
+   run, after every verified partition was written with checked stock images,
+   because a locked phone starts only with firmware signed by CAT and cannot be
+   reflashed while locked. To install another ROM later, turn on "OEM
+   unlocking" in Developer options and unlock again (this erases all data).
+7. Restarts the phone.
 
 ### USB driver
 
