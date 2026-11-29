@@ -1,5 +1,7 @@
 # CAT S22 Flip: back to stock V30 (Windows)
 
+[Русская версия](README.ru.md)
+
 A script that puts the official stock firmware **V30**
 (`LTE_S02113.11_N_S22Flip_0.030.03`, Android 11) back on a **CAT S22 Flip**,
 for example after a custom ROM.
@@ -85,6 +87,8 @@ Tested on one CAT S22 Flip (Windows 11), starting from a custom ROM: image
 rebuild (all nine images match stock V30), USB driver setup, writing in the
 bootloader and in fastbootd, erasing data. After the run the phone started
 into stock V30 (2026-11-29).
+
+Locking the bootloader (step 6) has not been confirmed on the phone yet.
 
 Linux: not available yet.
 
