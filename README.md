@@ -33,7 +33,10 @@ No CAT files are stored in this repository.
 2. On the phone, if it runs Android, turn on USB debugging (Settings >
    System > Developer options). Otherwise switch it off and start it with
    Volume Down + Power (fastboot mode).
-3. Connect the phone and double-click `restore-stock-v30.cmd`.
+3. Connect the phone and double-click `restore-stock-v30.cmd`. Choose
+   `1` to flash stock V30 to the phone, or `2` to only download the firmware
+   (the V30 images are built and checked in `cat-s22-stock\v30\`; the phone is
+   not touched).
 4. Follow the messages. Windows asks once for administrator permission if the
    phone needs a USB driver (see below). Type `YES` when asked.
 5. At the end the script asks whether to lock the bootloader. Press Enter to
@@ -82,11 +85,12 @@ permission once.
 ## Options
 
 ```
+powershell -ExecutionPolicy Bypass -File restore-stock-v30.ps1 -Flash
 powershell -ExecutionPolicy Bypass -File restore-stock-v30.ps1 -ImagesOnly
 ```
 
-Only downloads and rebuilds the images, without touching the phone.
-`-WorkDir <folder>` puts the downloads and images elsewhere.
+The same as menu items 1 and 2, without the menu. `-WorkDir <folder>` puts the
+downloads and images elsewhere.
 
 ## Status
 

@@ -16,13 +16,28 @@
 # Firmware partitions are written in the bootloader (Windows' own WinUSB driver
 # is assigned to it if it has none); system, vendor and product in fastbootd.
 #
-# Usage: double-click restore-stock-v30.cmd, or
-#   powershell -ExecutionPolicy Bypass -File restore-stock-v30.ps1 [-ImagesOnly] [-WorkDir <folder>]
+# Usage: double-click restore-stock-v30.cmd and choose
+#   1 - flash stock V30 to the phone, or
+#   2 - only download the firmware (build and check the V30 images).
+# Without the menu:
+#   powershell -ExecutionPolicy Bypass -File restore-stock-v30.ps1 [-Flash | -ImagesOnly] [-WorkDir <folder>]
 
 param(
+    [switch]$Flash,
     [switch]$ImagesOnly,
     [string]$WorkDir = (Join-Path $PSScriptRoot 'cat-s22-stock')
 )
+
+if (-not $Flash -and -not $ImagesOnly) {
+    Write-Host 'CAT S22 Flip: stock V30 firmware' -ForegroundColor Cyan
+    Write-Host '  1 - Flash stock V30 to the phone (erases all data on it)'
+    Write-Host '  2 - Only download the firmware (build and check the V30 images; the phone is not touched)'
+    switch ((Read-Host 'Choose 1 or 2').Trim()) {
+        '1' { $Flash = $true }
+        '2' { $ImagesOnly = $true }
+        default { Write-Host 'Nothing chosen; nothing was done.'; exit 1 }
+    }
+}
 
 # Native tools (adb, fastboot, curl) write to stderr; exit codes are checked instead.
 $ErrorActionPreference = 'Continue'
